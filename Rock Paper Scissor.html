@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissor</title>
+  <link rel="stylesheet" href="css/MyProject.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ROCK PAPER SCISSOR</h1>
+
+    <div class="game-container">
+      <div class="rock">
+        <img src="image/Rocks.png" alt="Rock" onclick="playerMove('Rock')">
+      </div>
+      <div class="paper">
+        <img src="image/Papers.png" alt="Paper" onclick="playerMove('Paper')">
+      </div>
+      <div class="scissor">
+        <img src="image/Scissors.png" alt="Scissor" onclick="playerMove('Scissor')">
+      </div>
+    </div>
+
+    <div class="alert-box" id="alertBox">
+      <div class="alert-content">
+        <p id="output"></p>
+        <button onclick="closeAlert()">OK</button>
+      </div>
+    </div>
+
+    <h2>SCORE:</h2>
+    <p>Wins: <span id="wins">0</span></p>
+    <p>Losses: <span id="losses">0</span></p>
+    <p>Ties: <span id="ties">0</span></p>
+
+    <button class="reset-btn" onclick="resetScore()">Reset Score</button>
+  </div>
+
+  <script>
+    let compMove = '';
+    let result = '';
+    let wins = 0, losses = 0, ties = 0;
+
+    function playerMove(pMove) {
+      computerMove();
+
+      if (pMove === compMove) {
+        result = "It's a Tie!";
+        ties++;
+      } else if (
+        (pMove === 'Rock' && compMove === 'Scissor') ||
+        (pMove === 'Paper' && compMove === 'Rock') ||
+        (pMove === 'Scissor' && compMove === 'Paper')
+      ) {
+        result = "You Win!";
+        wins++;
+      } else {
+        result = "You Lose!";
+        losses++;
+      }
+
+      document.getElementById('output').innerText =
+        `You chose ${pMove}.\nComputer chose ${compMove}.\n${result}`;
+
+      updateScore();
+      showAlert();
+    }
+
+    function computerMove() {
+      const moves = ['Rock', 'Paper', 'Scissor'];
+      compMove = moves[Math.floor(Math.random() * 3)];
+    }
+
+    function updateScore() {
+      document.getElementById('wins').innerText = wins;
+      document.getElementById('losses').innerText = losses;
+      document.getElementById('ties').innerText = ties;
+    }
+
+    function resetScore() {
+      wins = losses = ties = 0;
+      updateScore();
+    }
+
+    function showAlert() {
+      document.getElementById("alertBox").style.display = "flex";
+    }
+
+    function closeAlert() {
+      document.getElementById("alertBox").style.display = "none";
+    }
+  </script>
+</body>
+</html>

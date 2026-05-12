@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Center</title>
+  <link rel="stylesheet" href="CSS/index.css">
+</head>
+<body>
+
+  <div class="sidebar" id="sidebar">
+    <h2 class="sidebar-title">Game Center</h2>
+    <a href="index.php" class="<?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>"><span class="icon">🏠</span><span class="text">Home</span></a>
+
+    <a href="Games.html" class="<?= basename($_SERVER['PHP_SELF']) == 'Games.html' ? 'active' : '' ?>><span class="icon">🎮</span><span class="text">Games</span></a>
+
+    <a href="About.html" class="<?= basename($_SERVER['PHP_SELF']) == 'About.html' ? 'active' : '' ?>><span class="icon">ℹ️</span><span class="text">About Us</span></a>
+
+    <a href="Contact,html" class="<?= basename($_SERVER['PHP_SELF']) == 'Contact.html' ? 'active' : '' ?>><span class="icon">📞</span><span class="text">Contact</span></a>
+  </div>
+
+  <button class="toggle-btn" id="toggleBtn">☰</button>
+
+  <div class="main-content">
+    <header class="header">
+      <h1>Welcome to Game Center</h1>
+      <form action="login.php" method="post">
+        <button type="submit">Login</button>
+      </form>
+    </header>
+
+    <div class="games-container">
+      <div>
+
+      </div>
+
+    </div>
+
+    <footer>
+      &copy; 2025 Game Centre. All rights reserved!
+    </footer>
+  </div>
+
+  <script>
+    // Sidebar toggle script
+    document.getElementById("toggleBtn").addEventListener("click", function() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+    });
+  </script>
+</body>
+</html>
